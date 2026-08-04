@@ -1,4 +1,4 @@
-beautifulsoup4==4.13.4
+beautifulsoup4==4.15.0
 fastapi==0.115.12
 geopandas==1.0.1
 html5lib==1.1
