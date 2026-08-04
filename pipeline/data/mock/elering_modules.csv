@@ -1,0 +1,4 @@
+source_id,name,owner_operator,company_registry_code,installed_capacity_mw,connection_point,status,commissioning_date,county,municipality,settlement,address,cadastral_unit,latitude,longitude,source_url
+ELR-001,Sample Sindi Solar Park,Sample Sun OU,14990001,32.5,Sindi 110 kV,active,2024-03-14,Pärnu maakond,Pärnu linn,Sindi,Jaama tee 12 Sindi,73001:002:1450,58.4021,24.6641,https://elering.ee/open-data/mock/elr-001
+ELR-002,Sample Narva Logistics PV,Viru Logistics Energy AS,16223344,12.0,Narva alajaam,active,2023-09-01,Ida-Viru maakond,Narva linn,Narva,Elektrijaama tn 8 Narva,51104:001:0198,59.3812,28.1904,https://elering.ee/open-data/mock/elr-002
+ELR-003,Sample Paide Junction Solar,Central Estonia Solar OU,14887766,16.4,Paide 35 kV,active,2025-05-20,Järva maakond,Paide linn,Paide,Tööstuse tn 21 Paide,56701:001:0042,58.8845,25.5571,https://elering.ee/open-data/mock/elr-003

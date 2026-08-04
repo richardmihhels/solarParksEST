@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.venv/
+.env
+node_modules/
+dist/
+coverage/
+*.pyc
+*.pyo
+*.pyd
+*.tsbuildinfo
+
+# Generated public-data downloads and request envelopes
+pipeline/data/cache/ehr_official_records.csv
+pipeline/data/manual/ehr_requests/

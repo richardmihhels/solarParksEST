@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/*.pyc
+**/*.pyo
+frontend/node_modules
+frontend/dist
+pipeline/data/cache/ehr_official_records.csv
+pipeline/data/manual/ehr_requests
+docs/*.png
+.DS_Store

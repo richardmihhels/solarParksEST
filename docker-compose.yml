@@ -1,0 +1,61 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: solarparks
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d solarparks"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/solarparks
+      API_BASE_URL: http://localhost:${BACKEND_PORT:-8000}
+      SOURCE_UPDATE_MODE: ${SOURCE_UPDATE_MODE:-mock}
+      ELERING_SOURCE_MODE: ${ELERING_SOURCE_MODE:-}
+      KOTKAS_SOURCE_MODE: ${KOTKAS_SOURCE_MODE:-}
+      EHR_SOURCE_MODE: ${EHR_SOURCE_MODE:-}
+      GEOCODING_MODE: ${GEOCODING_MODE:-mock}
+      EHR_REPORT_EMAIL: ${EHR_REPORT_EMAIL:-}
+      EHR_CACHE_MAX_AGE_HOURS: ${EHR_CACHE_MAX_AGE_HOURS:-24}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      VITE_API_BASE_URL: http://localhost:${BACKEND_PORT:-8000}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5173').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres_data:
